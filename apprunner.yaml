@@ -1,0 +1,15 @@
+# apprunner.yaml
+version: 1.0
+runtime: nodejs22
+build:
+  commands:
+    build:
+      - npm ci --only=production
+run:
+  # You can pin runtime-version; 22.14.0 is used in AWS examples.
+  # If unsure, omit runtime-version and let AWS update patches.
+  runtime-version: 22.14.0
+  command: npm start
+  network:
+    # Your app listens on this port; App Runner maps it for you.
+    port: 3000

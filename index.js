@@ -59,6 +59,8 @@ const DEFAULT_PREFIX = process.env.DEFAULT_PREFIX || "";
  * GET /
  * Root endpoint with service information
  */
+
+app.get("/healthz", (_req, res) => res.json({ status: "ok" }));
 app.get("/", (req, res) => {
   res.json({
     service: "S3 Reader",
